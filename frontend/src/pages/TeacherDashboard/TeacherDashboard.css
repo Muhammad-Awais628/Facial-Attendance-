@@ -1,0 +1,92 @@
+.teacher-dashboard {
+    min-height: 100vh;
+    padding: 35px;
+    background: #f1f5f9;
+}
+
+.teacher-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.teacher-header h1 {
+    color: #0369a1;
+    margin-bottom: 5px;
+}
+
+.teacher-header p {
+    color: #64748b;
+}
+
+.teacher-header button {
+    padding: 11px 20px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+.teacher-welcome {
+    margin: 30px 0;
+}
+
+.teacher-welcome h2 {
+    color: #0f172a;
+    margin-bottom: 10px;
+}
+
+.teacher-welcome p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.teacher-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.teacher-card {
+    padding: 25px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.teacher-card h3 {
+    color: #0369a1;
+    margin-bottom: 15px;
+}
+
+.teacher-card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+@media (max-width: 850px) {
+
+    .teacher-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+
+    .teacher-dashboard {
+        padding: 18px;
+    }
+
+    .teacher-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .teacher-cards {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,71 @@
+.academic-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.academic-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+}
+
+.academic-table th,
+.academic-table td {
+  text-align: left;
+  padding: 14px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+}
+
+.academic-table th {
+  background: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.academic-table td {
+  color: #475569;
+}
+
+.academic-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.academic-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.academic-edit-button,
+.academic-delete-button {
+  border: none;
+  border-radius: 6px;
+  padding: 7px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.academic-edit-button {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.academic-delete-button {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.academic-loading,
+.academic-empty {
+  padding: 35px 20px;
+  text-align: center;
+  color: #64748b;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}

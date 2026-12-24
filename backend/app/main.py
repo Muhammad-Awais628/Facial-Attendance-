@@ -1,52 +1,73 @@
-from fastapi import FastAPI,Depends
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import text
-from sqlalchemy.orm import Session
-from app.database import get_db
+from sqlalchemy.exc import SQLAlchemyError
+from app.config.settings import settings
+from app.routers import system_router
+from app.routers import auth
+from app.routers import role_test
+from app.utils.exceptions import database_exception_handler
+from app.routers import user_management
+# Importing models registers all 26 tables.
+from app import models
+from app.routers import academics
 
-app=FastAPI(
-    title="Attendance API",
-    description="Facial Recognization Attendance system",
-    version="1.0.0"
+app = FastAPI(
+    title=settings.APP_NAME,
+    version=settings.APP_VERSION,
+    debug=settings.DEBUG
 )
-# allow react frontend to connect with backend
+
+# Frontend connection
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
-        "http://localhost:5173"
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
     ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"]
-
 )
+
+# Database exception handling
+app.add_exception_handler(
+    SQLAlchemyError,
+    database_exception_handler
+)
+
+# System routes (Phase 2)
+app.include_router(
+    system_router,
+    prefix=settings.API_PREFIX
+)
+
+# Authentication routes
+app.include_router(
+    auth.router
+    # prefix=settings.API_PREFIX
+)
+
+# Role testing routes
+app.include_router(
+    role_test.router,
+    # prefix=settings.API_PREFIX
+)
+
+# Root endpoint
 @app.get("/")
-def home():
-    return{
-        "message":"Welcome to FaceAttend API",
-        "status":"running"
-    }
-@app.get("/api/health")
-def health():
-    return{
-        "backend": "Running",
-        "message":"Backend Running"
+def root():
+    return {
+        "success": True,
+        "message": "Welcome to FaceAttend API"
     }
 
-@app.get("/api/database-test")
-def database_test(db:Session = Depends(get_db)):
-    try:
-        results=db.execute(
-            text("SELECT current_database()")
-        )
-        database_name=results.scalar()
-        return{
-            "status":"Connected",
-            "database":database_name,
-            "message":"Database connected Successfully"
-        }
-    except Exception as error:
-        return{
-        "status":"Failed",
-        "message":str(error)
-        }
+# Health check endpoint
+@app.get("/api/health")
+def health_check():
+    return {
+        "success": True,
+        "message": "FaceAttend API is running"
+    }
+
+app.include_router(user_management.router)
+app.include_router(academics.router)

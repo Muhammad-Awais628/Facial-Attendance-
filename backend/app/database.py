@@ -1,31 +1,23 @@
-import os
-from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy.orm import sessionmaker
 
-load_dotenv()
-DATABASE_URL=os.getenv("DATABASE_URL")
+from app.config.settings import settings
+from app.models.base import Base
 
-if not DATABASE_URL:
-    raise ValueError("Databse URL is missing from .env file")
 
-engine=create_engine(
-    DATABASE_URL,
-    pool_pre_ping=True
+engine = create_engine(
+    settings.DATABASE_URL,
+    pool_pre_ping=True,
+    echo=settings.DEBUG
 )
+
 
 SessionLocal = sessionmaker(
+    bind=engine,
     autocommit=False,
-    autoflush=False,
-    bind=engine
+    autoflush=False
 )
 
-Base=declarative_base()
 
-def get_db():
-    db= SessionLocal()
-
-    try:
-        yield db
-    finally:
-        db.close()
+__all__ = ["engine", "SessionLocal", "Base"]
+    

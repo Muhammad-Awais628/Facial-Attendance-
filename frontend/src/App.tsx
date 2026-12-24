@@ -1,25 +1,102 @@
-import ConnectionStatus from "./components/ConnectionStatus";
-import "./App.css"
+import {
+    BrowserRouter,
+    Routes,
+    Route,
+    Navigate
+} from "react-router-dom";
+
+import { AuthProvider } from "./context/AuthContext";
+
+import Login from "./pages/Login/Login";
+import StudentDashboard from "./pages/StudentDashboard/StudentDashboard";
+import TeacherDashboard from "./pages/TeacherDashboard/TeacherDashboard";
+import AdminDashboard from "./pages/AdminDashboard/AdminDashboard";
+import UserManagement from "./pages/admin/UserManagement";
+import AcademicManagement from "./pages/admin/AcademicManagement";
+
+import Unauthorized from "./pages/Unauthorized/Unauthorized";
+import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 
 function App() {
-  return (
-    <div className="app-container">
-      <header className="app-header">
-        <h1>FaceAttend</h1>
-        <p>
-          Facial Recognition Attendance System
-        </p>
-      </header>
+    return (
+        <BrowserRouter>
+            <AuthProvider>
+                <Routes>
 
-      <main className="app-main">
-        <ConnectionStatus />
-      </main>
+                    {/* Default Route */}
+                    <Route
+                        path="/"
+                        element={<Navigate to="/login" replace />}
+                    />
 
-      <footer className="app-footer">
-        FaceAttend Project 2026
-      </footer>
-    </div>
-  );
+                    {/* Login */}
+                    <Route
+                        path="/login"
+                        element={<Login />}
+                    />
 
+                    {/* Student Routes */}
+                    <Route
+                        element={
+                            <ProtectedRoute allowedRoles={["student"]} />
+                        }
+                    >
+                        <Route
+                            path="/student"
+                            element={<StudentDashboard />}
+                        />
+                    </Route>
+
+                    {/* Teacher Routes */}
+                    <Route
+                        element={
+                            <ProtectedRoute allowedRoles={["teacher"]} />
+                        }
+                    >
+                        <Route
+                            path="/teacher"
+                            element={<TeacherDashboard />}
+                        />
+                    </Route>
+
+                    {/* Admin Routes */}
+                    <Route
+                        element={
+                            <ProtectedRoute allowedRoles={["admin"]} />
+                        }
+                    >
+                        <Route
+                            path="/admin"
+                            element={<AdminDashboard />}
+                        />
+
+                        <Route
+                            path="/admin/users"
+                            element={<UserManagement />}
+                        />
+
+                        <Route
+                            path="/admin/academic-management"
+                            element={<AcademicManagement />}
+                        />
+                    </Route>
+
+                    {/* Unauthorized */}
+                    <Route
+                        path="/unauthorized"
+                        element={<Unauthorized />}
+                    />
+
+                    {/* Unknown Routes */}
+                    <Route
+                        path="*"
+                        element={<Navigate to="/login" replace />}
+                    />
+
+                </Routes>
+            </AuthProvider>
+        </BrowserRouter>
+    );
 }
-export default App
+
+export default App;

@@ -1,0 +1,79 @@
+.user-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border: 1px solid var(--border, #dbe3ef);
+    border-radius: 12px;
+}
+
+.user-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.user-table th,
+.user-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border, #dbe3ef);
+}
+
+.user-table th {
+    background: #f4f7fb;
+    color: #46536b;
+    font-size: 13px;
+}
+
+.user-table td {
+    font-size: 14px;
+}
+
+.role-tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: #e8efff;
+    color: #2454a6;
+    font-size: 12px;
+    text-transform: capitalize;
+}
+
+.status-active {
+    color: #15803d;
+    font-weight: 600;
+}
+
+.status-inactive {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.user-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.user-actions button {
+    padding: 7px 12px;
+    border: 1px solid var(--border, #dbe3ef);
+    border-radius: 6px;
+    background: white;
+    cursor: pointer;
+}
+
+.user-actions button:hover {
+    color: #2563eb;
+    border-color: #2563eb;
+}
+
+.user-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.user-empty {
+    padding: 40px;
+    text-align: center;
+    color: var(--text-secondary, #64748b);
+}

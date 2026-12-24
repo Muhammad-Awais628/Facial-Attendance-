@@ -1,0 +1,43 @@
+.unauthorized-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #f1f5f9;
+}
+
+.unauthorized-card {
+    max-width: 450px;
+    width: 100%;
+    padding: 40px;
+    background: white;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.unauthorized-card h1 {
+    font-size: 60px;
+    color: #dc2626;
+    margin-bottom: 15px;
+}
+
+.unauthorized-card h2 {
+    color: #0f172a;
+    margin-bottom: 15px;
+}
+
+.unauthorized-card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.unauthorized-card a {
+    display: inline-block;
+    padding: 12px 22px;
+    color: white;
+    background: #4f46e5;
+    text-decoration: none;
+    border-radius: 8px;
+}

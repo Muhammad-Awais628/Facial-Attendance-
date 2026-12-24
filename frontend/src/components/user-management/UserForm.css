@@ -1,0 +1,120 @@
+.user-form-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.user-form {
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.user-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.user-form-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.user-form-header button {
+    border: none;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.user-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary, #64748b);
+}
+
+.user-form small {
+    color: var(--text-secondary, #64748b);
+    font-size: 12px;
+}
+
+.user-form input,
+.user-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border, #dbe3ef);
+    border-radius: 8px;
+    background: white;
+    color: var(--text-primary, #172033);
+}
+
+.user-form input:focus,
+.user-form select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.user-form-error {
+    padding: 12px;
+    border-radius: 8px;
+    color: #b91c1c;
+    background: #fef2f2;
+    font-size: 14px;
+}
+
+.user-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.user-form-actions button {
+    padding: 11px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border, #dbe3ef);
+    background: white;
+    cursor: pointer;
+}
+
+.user-form-actions button[type="submit"] {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+.user-form-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+    .user-form {
+        padding: 20px;
+    }
+
+    .user-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .user-form-actions button {
+        width: 100%;
+    }
+}
