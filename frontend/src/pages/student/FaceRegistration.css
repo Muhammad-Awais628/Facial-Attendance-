@@ -1,0 +1,201 @@
+.face-registration-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 32px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #f4f6fa;
+}
+
+.face-registration-card {
+    width: 100%;
+    max-width: 850px;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+}
+
+.face-registration-card h1 {
+    margin: 0 0 16px;
+    color: #172554;
+    font-size: 28px;
+}
+
+.face-registration-card h2 {
+    margin: 24px 0 12px;
+    color: #1e3a8a;
+    font-size: 21px;
+}
+
+.face-registration-description {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.face-registration-status {
+    margin: 24px 0;
+    padding: 20px;
+    border: 1px solid #dbeafe;
+    background: #eff6ff;
+    border-radius: 10px;
+}
+
+.face-registration-status p {
+    margin: 8px 0;
+    color: #1e3a8a;
+}
+
+.face-consent-section {
+    margin: 24px 0;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.face-consent-section p {
+    color: #475569;
+    line-height: 1.7;
+}
+
+.face-consent-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.6;
+    color: #334155;
+}
+
+.face-consent-checkbox input {
+    margin-top: 5px;
+}
+
+.face-camera-section {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.face-camera-video {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    min-height: 300px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #0f172a;
+    border-radius: 12px;
+    border: 2px solid #cbd5e1;
+}
+
+.face-camera-canvas {
+    display: none;
+}
+
+.face-challenge-text {
+    padding: 14px;
+    background: #fef3c7;
+    border-radius: 8px;
+    color: #92400e;
+    font-weight: 600;
+}
+
+.face-registration-card button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.face-registration-card button:hover {
+    background: #1d4ed8;
+}
+
+.face-registration-card button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.face-primary-button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.face-secondary-button {
+    background: #475569 !important;
+}
+
+.face-secondary-button:hover {
+    background: #334155 !important;
+}
+
+.face-danger-button {
+    margin-top: 24px;
+    background: #dc2626 !important;
+}
+
+.face-danger-button:hover {
+    background: #b91c1c !important;
+}
+
+.face-success-message {
+    margin-top: 20px;
+    padding: 14px;
+    color: #166534;
+    background: #dcfce7;
+    border-radius: 8px;
+}
+
+.face-error-message {
+    margin-top: 20px;
+    padding: 14px;
+    color: #991b1b;
+    background: #fee2e2;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .face-registration-page {
+        padding: 20px 12px;
+    }
+
+    .face-registration-card {
+        padding: 22px 18px;
+    }
+
+    .face-registration-card h1 {
+        font-size: 24px;
+    }
+
+    .face-registration-card h2 {
+        font-size: 19px;
+    }
+}
+
+@media (max-width: 480px) {
+    .face-registration-page {
+        padding: 12px 8px;
+    }
+
+    .face-registration-card {
+        padding: 18px 14px;
+        border-radius: 10px;
+    }
+
+    .face-registration-card button {
+        width: 100%;
+    }
+
+    .face-camera-video {
+        border-radius: 8px;
+    }
+}

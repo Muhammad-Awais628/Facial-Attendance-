@@ -1,0 +1,65 @@
+.schedule-exception-form {
+    width: 100%;
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 24px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+}
+
+.schedule-exception-form h2 {
+    margin-bottom: 20px;
+}
+
+.schedule-exception-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-weight: 500;
+    color: #334155;
+}
+
+.schedule-exception-form input,
+.schedule-exception-form select,
+.schedule-exception-form textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.schedule-exception-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.exception-duration {
+    padding: 10px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 8px;
+}
+
+.exception-error {
+    color: #b91c1c;
+}
+
+.schedule-exception-form button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .schedule-exception-form {
+        padding: 16px;
+    }
+}

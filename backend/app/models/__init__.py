@@ -71,3 +71,11 @@ __all__ = [
     "Notification",
     "EmailAlertLog",
 ]
+
+from app.models.faces import (
+    FaceProfile,
+    FaceSample,
+    FaceEmbedding
+)
+
+from app.models.system import ConsentRecord

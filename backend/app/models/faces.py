@@ -200,3 +200,52 @@ class FaceEvaluationResult(Base):
             name="face_evaluation_score_check"
         ),
     )
+
+
+
+from datetime import datetime
+
+from sqlalchemy import (
+    BigInteger,
+    DateTime,
+    ForeignKey,
+    String,
+    func,
+)
+from sqlalchemy.orm import Mapped, mapped_column
+
+
+class FaceLivenessChallenge(Base):
+    __tablename__ = "face_liveness_challenges"
+
+    id: Mapped[str] = mapped_column(
+        String(64),
+        primary_key=True
+    )
+
+    student_id: Mapped[int] = mapped_column(
+        BigInteger,
+        ForeignKey("students.id"),
+        nullable=False
+    )
+
+    action: Mapped[str] = mapped_column(
+        String(50),
+        nullable=False
+    )
+
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=func.now()
+    )
+
+    expires_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False
+    )
+
+    used_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True
+    )

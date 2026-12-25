@@ -10,11 +10,21 @@ from app.routers import user_management
 # Importing models registers all 26 tables.
 from app import models
 from app.routers import academics
+from contextlib import asynccontextmanager
+from app.routers import face_registration
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    start_scheduler()
+
+    yield
+
+    stop_scheduler()
 
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    debug=settings.DEBUG
+    debug=settings.DEBUG,
+    lifespan=lifespan
 )
 
 # Frontend connection
@@ -71,3 +81,16 @@ def health_check():
 
 app.include_router(user_management.router)
 app.include_router(academics.router)
+
+
+from contextlib import asynccontextmanager
+
+from app.services.scheduler_runner import (
+    start_scheduler,
+    stop_scheduler
+)
+
+from app.routers import timetable
+app.include_router(timetable.router)
+
+app.include_router(face_registration.router)

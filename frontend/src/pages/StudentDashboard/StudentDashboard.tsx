@@ -1,7 +1,7 @@
 import { useAuth } from "../../context/AuthContext";
 
 import api from "../../services/api";
-
+import { Link } from "react-router-dom";
 import "./StudentDashboard.css";
 
 function StudentDashboard() {
@@ -48,7 +48,9 @@ function StudentDashboard() {
 
                 <article className="student-card">
                     <h3>Face Verification</h3>
-                    <p>Face enrollment and verification will be added later.</p>
+                    <Link to="/student/face-registration">
+                        Live Face Enrollment
+                    </Link>
                 </article>
             </section>
         </main>

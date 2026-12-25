@@ -16,6 +16,8 @@ import AcademicManagement from "./pages/admin/AcademicManagement";
 
 import Unauthorized from "./pages/Unauthorized/Unauthorized";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
+import TimetableManagement from "./pages/admin/TimetableManagement";
+import FaceRegistration from "./pages/student/FaceRegistration";
 
 function App() {
     return (
@@ -44,6 +46,10 @@ function App() {
                         <Route
                             path="/student"
                             element={<StudentDashboard />}
+                        />
+                        <Route
+                            path="/student/face-registration"
+                            element={<FaceRegistration />}
                         />
                     </Route>
 
@@ -78,6 +84,10 @@ function App() {
                         <Route
                             path="/admin/academic-management"
                             element={<AcademicManagement />}
+                        />
+                        <Route
+                            path="/admin/timetable"
+                                element={<TimetableManagement />}
                         />
                     </Route>
 
