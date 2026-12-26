@@ -10,6 +10,7 @@ from app.dependencies.auth import get_current_user, require_role
 
 from app.models.users import User, Student, Teacher
 from app.models.system import Notification
+from app.services.email_delivery_service import process_pending_emails
 
 from app.services.attendance_report_service import (
     get_attendance_reports,
@@ -312,8 +313,11 @@ def generate_low_attendance_notifications(
 
     result = generate_low_attendance_alerts(db)
 
+    email_result = process_pending_emails(db)
+
     return {
         "success": True,
-        "message": "Low-attendance alert generation completed.",
+        "message": "Low-attendance alerts processed.",
         **result,
+        "email_delivery": email_result
     }

@@ -14,6 +14,17 @@ class Settings(BaseSettings):
     FACE_MODEL_NAME: str = "face_recognition"
     FACE_MODEL_VERSION: str = "1.0"
     FACE_CONSENT_VERSION: str = "1.0"
+    
+    SMTP_HOST: str = "smtp.gmail.com"
+    SMTP_PORT: int = 587
+    SMTP_USERNAME: str = ""
+    SMTP_PASSWORD: str = ""
+    SMTP_FROM_EMAIL: str = ""
+    SMTP_FROM_NAME: str = "FaceAttend"
+    SMTP_USE_TLS: bool = True
+    SMTP_USE_SSL: bool = False
+    SMTP_TIMEOUT: int = 20
+    EMAIL_MAX_RETRIES: int = 5
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

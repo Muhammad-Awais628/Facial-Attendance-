@@ -1,7 +1,11 @@
+from datetime import datetime
 from decimal import Decimal
+from zoneinfo import ZoneInfo
+
 from sqlalchemy.orm import Session
+
 from app.models.users import Student, Teacher, User
-from app.models.academics import Enrollment, CourseOffering, Course
+from app.models.academics import CourseOffering, Course
 from app.models.system import Notification, EmailAlertLog
 
 from app.services.attendance_report_service import (
@@ -9,32 +13,57 @@ from app.services.attendance_report_service import (
 )
 
 
-def generate_low_attendance_alerts(db: Session) -> dict:
+TIMEZONE = ZoneInfo("Asia/Karachi")
 
+
+def generate_low_attendance_alerts(db: Session) -> dict:
     reports = get_attendance_reports(db)
 
     created_alerts = 0
-    skipped_alerts = 0
+    recovered_alerts = 0
+    already_below = 0
+
+    now = datetime.now(TIMEZONE).replace(tzinfo=None)
 
     for report in reports:
-
-        if not report["below_threshold"]:
-            continue
-
         student_id = report["student_id"]
         offering_id = report["course_offering_id"]
 
-        existing_log = (
+        latest_log = (
             db.query(EmailAlertLog)
             .filter(
                 EmailAlertLog.student_id == student_id,
-                EmailAlertLog.course_offering_id == offering_id,
+                EmailAlertLog.course_offering_id == offering_id
+            )
+            .order_by(
+                EmailAlertLog.created_at.desc(),
+                EmailAlertLog.id.desc()
             )
             .first()
         )
 
-        if existing_log:
-            skipped_alerts += 1
+        percentage = Decimal(
+            str(report["attendance_percentage"])
+        )
+
+        threshold = Decimal(
+            str(report["attendance_threshold"])
+        )
+
+        below_threshold = percentage < threshold
+
+        # Attendance recovered: close the previous alert cycle.
+        if not below_threshold:
+            if latest_log and latest_log.recovered_at is None:
+                latest_log.recovered_at = now
+                latest_log.updated_at = now
+                recovered_alerts += 1
+
+            continue
+
+        # Still below threshold: do not create duplicates.
+        if latest_log and latest_log.recovered_at is None:
+            already_below += 1
             continue
 
         student = (
@@ -43,23 +72,14 @@ def generate_low_attendance_alerts(db: Session) -> dict:
             .first()
         )
 
-        if not student:
-            continue
-
         offering = (
             db.query(CourseOffering)
             .filter(CourseOffering.id == offering_id)
             .first()
         )
 
-        if not offering:
+        if not student or not offering:
             continue
-
-        course = (
-            db.query(Course)
-            .filter(Course.id == offering.course_id)
-            .first()
-        )
 
         student_user = (
             db.query(User)
@@ -73,30 +93,29 @@ def generate_low_attendance_alerts(db: Session) -> dict:
             .first()
         )
 
-        percentage = Decimal(
-            str(report["attendance_percentage"])
-        )
-
-        threshold = Decimal(
-            str(report["attendance_threshold"])
+        course = (
+            db.query(Course)
+            .filter(Course.id == offering.course_id)
+            .first()
         )
 
         course_name = (
             course.course_name if course else "your course"
         )
 
-        # Create email alert log.
+        # New alert cycle: create a new email log.
         email_log = EmailAlertLog(
             student_id=student_id,
             course_offering_id=offering_id,
             attendance_percentage=percentage,
             attendance_threshold=threshold,
             email_status="pending",
+            retry_count=0,
+            created_at=now
         )
 
         db.add(email_log)
 
-        # Notify student.
         if student_user:
             db.add(
                 Notification(
@@ -108,11 +127,10 @@ def generate_low_attendance_alerts(db: Session) -> dict:
                         f"{threshold}%. Please improve your attendance."
                     ),
                     notification_type="low_attendance",
-                    is_read=False,
+                    is_read=False
                 )
             )
 
-        # Notify assigned teacher.
         if teacher:
             db.add(
                 Notification(
@@ -125,7 +143,7 @@ def generate_low_attendance_alerts(db: Session) -> dict:
                         f"The required threshold is {threshold}%."
                     ),
                     notification_type="low_attendance",
-                    is_read=False,
+                    is_read=False
                 )
             )
 
@@ -135,5 +153,6 @@ def generate_low_attendance_alerts(db: Session) -> dict:
 
     return {
         "created_alerts": created_alerts,
-        "skipped_existing_alerts": skipped_alerts,
+        "recovered_alerts": recovered_alerts,
+        "already_below_threshold": already_below
     }

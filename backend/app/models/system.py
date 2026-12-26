@@ -1,5 +1,6 @@
 from datetime import datetime
 from decimal import Decimal
+from sqlalchemy import Integer
 
 from sqlalchemy import (
     BigInteger,
@@ -129,6 +130,17 @@ class EmailAlertLog(Base):
         DateTime, server_default=func.now()
     )
 
+    retry_count: Mapped[int] = mapped_column(
+        Integer, nullable=False, server_default="0"
+    )
+    last_attempt_at: Mapped[datetime | None] = mapped_column(DateTime)
+    next_retry_at: Mapped[datetime | None] = mapped_column(DateTime)
+    last_error: Mapped[str | None] = mapped_column(Text)
+    updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime, server_default=func.now(), onupdate=func.now()
+    )
+    recovered_at: Mapped[datetime | None] = mapped_column(DateTime)
+
     __table_args__ = (
         CheckConstraint(
             "email_status IN ('pending', 'sent', 'failed')",
@@ -138,5 +150,9 @@ class EmailAlertLog(Base):
             "attendance_percentage BETWEEN 0 AND 100 "
             "AND attendance_threshold BETWEEN 0 AND 100",
             name="email_alert_percentage_check"
+        ),
+        CheckConstraint(
+            "retry_count >= 0",
+            name="email_alert_retry_count_check"
         ),
     )
