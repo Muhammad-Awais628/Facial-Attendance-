@@ -1,9 +1,4 @@
-import {
-    BrowserRouter,
-    Routes,
-    Route,
-    Navigate
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
 
@@ -19,100 +14,74 @@ import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import TimetableManagement from "./pages/admin/TimetableManagement";
 import FaceRegistration from "./pages/student/FaceRegistration";
 import FaceVerification from "./pages/student/FaceVerification";
-
+import StudentAttendance from "./pages/student/StudentAttendance";
+import TeacherAttendanceManagement from "./pages/teacher/TeacherAttendanceManagement";
+import ManualAttendanceReview from "./pages/admin/ManualAttendanceReview";
+import AttendanceReports from "./pages/reports/AttendanceReports";
 
 function App() {
-    return (
-        <BrowserRouter>
-            <AuthProvider>
-                <Routes>
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          {/* Default Route */}
+          <Route path="/" element={<Navigate to="/login" replace />} />
 
-                    {/* Default Route */}
-                    <Route
-                        path="/"
-                        element={<Navigate to="/login" replace />}
-                    />
+          {/* Login */}
+          <Route path="/login" element={<Login />} />
 
-                    {/* Login */}
-                    <Route
-                        path="/login"
-                        element={<Login />}
-                    />
+          {/* Student Routes */}
+          <Route element={<ProtectedRoute allowedRoles={["student"]} />}>
+            <Route path="/student" element={<StudentDashboard />} />
+            <Route
+              path="/student/face-registration"
+              element={<FaceRegistration />}
+            />
+            <Route
+              path="/student/face-verification"
+              element={<FaceVerification />}
+            />
+            <Route path="/student/attendance" element={<StudentAttendance />} />
+            <Route path="/student/reports" element={<AttendanceReports />} />
+          </Route>
 
-                    {/* Student Routes */}
-                    <Route
-                        element={
-                            <ProtectedRoute allowedRoles={["student"]} />
-                        }
-                    >
-                        <Route
-                            path="/student"
-                            element={<StudentDashboard />}
-                        />
-                        <Route
-                            path="/student/face-registration"
-                            element={<FaceRegistration />}
-                        />
-                        <Route
-                            path="/student/face-verification"
-                            element={<FaceVerification />}
-                        />
-                    </Route>
+          {/* Teacher Routes */}
+          <Route element={<ProtectedRoute allowedRoles={["teacher"]} />}>
+            <Route path="/teacher" element={<TeacherDashboard />} />
+            <Route
+              path="/teacher/attendance"
+              element={<TeacherAttendanceManagement />}
+            />
+            <Route path="/teacher/reports" element={<AttendanceReports />} />
+          </Route>
 
-                    {/* Teacher Routes */}
-                    <Route
-                        element={
-                            <ProtectedRoute allowedRoles={["teacher"]} />
-                        }
-                    >
-                        <Route
-                            path="/teacher"
-                            element={<TeacherDashboard />}
-                        />
-                    </Route>
+          {/* Admin Routes */}
+          <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+            <Route path="/admin" element={<AdminDashboard />} />
 
-                    {/* Admin Routes */}
-                    <Route
-                        element={
-                            <ProtectedRoute allowedRoles={["admin"]} />
-                        }
-                    >
-                        <Route
-                            path="/admin"
-                            element={<AdminDashboard />}
-                        />
+            <Route path="/admin/users" element={<UserManagement />} />
 
-                        <Route
-                            path="/admin/users"
-                            element={<UserManagement />}
-                        />
+            <Route
+              path="/admin/academic-management"
+              element={<AcademicManagement />}
+            />
+            <Route path="/admin/timetable" element={<TimetableManagement />} />
+            <Route
+              path="/admin/manual-attendance-review"
+              element={<ManualAttendanceReview />}
+            />
+            <Route path="/admin/reports" element={<AttendanceReports />} />
+          </Route>
 
-                        <Route
-                            path="/admin/academic-management"
-                            element={<AcademicManagement />}
-                        />
-                        <Route
-                            path="/admin/timetable"
-                                element={<TimetableManagement />}
-                        />
-                    </Route>
+          {/* Unauthorized */}
+          <Route path="/unauthorized" element={<Unauthorized />} />
 
-                    {/* Unauthorized */}
-                    <Route
-                        path="/unauthorized"
-                        element={<Unauthorized />}
-                    />
-
-                    {/* Unknown Routes */}
-                    <Route
-                        path="*"
-                        element={<Navigate to="/login" replace />}
-                    />
-
-                </Routes>
-            </AuthProvider>
-        </BrowserRouter>
-    );
+          {/* Unknown Routes */}
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
+  );
 }
 
 export default App;

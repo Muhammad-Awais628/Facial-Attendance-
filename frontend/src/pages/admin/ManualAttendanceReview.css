@@ -1,0 +1,123 @@
+.manual-review-page {
+    min-height: 100vh;
+    padding: 30px;
+    background: #f1f5f9;
+}
+
+.manual-review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 24px;
+    margin-bottom: 30px;
+    background: white;
+    border-radius: 14px;
+}
+
+.manual-review-header h1 {
+    margin: 0;
+    color: #312e81;
+}
+
+.manual-review-header p {
+    color: #64748b;
+}
+
+.manual-review-header button,
+.manual-review-actions button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.manual-review-list {
+    display: grid;
+    gap: 22px;
+}
+
+.manual-review-card {
+    padding: 25px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+}
+
+.manual-review-card h2 {
+    color: #312e81;
+}
+
+.manual-review-card p {
+    color: #475569;
+    line-height: 1.6;
+}
+
+.manual-review-card label {
+    display: grid;
+    gap: 8px;
+    margin-top: 20px;
+    color: #334155;
+    font-weight: 600;
+}
+
+.manual-review-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+}
+
+.manual-review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.manual-review-actions .manual-review-dispute {
+    background: #b91c1c;
+}
+
+.manual-review-error,
+.manual-review-success,
+.manual-review-empty {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.manual-review-error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.manual-review-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.manual-review-empty {
+    background: white;
+    color: #475569;
+}
+
+@media (max-width: 650px) {
+    .manual-review-page {
+        padding: 15px;
+    }
+
+    .manual-review-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .manual-review-card {
+        padding: 16px;
+    }
+}

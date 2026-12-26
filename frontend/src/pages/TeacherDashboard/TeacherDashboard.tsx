@@ -41,8 +41,16 @@ function TeacherDashboard() {
                 </article>
 
                 <article className="teacher-card">
-                    <h3>Attendance Sessions</h3>
-                    <p>Class attendance management will be added later.</p>
+                    <h3>Attendance Management</h3>
+
+                    <p>
+                        View assigned class sessions, student rosters,
+                        and manually mark attendance when face verification fails.
+                    </p>
+
+                    <a href="/teacher/attendance">
+                        Manage Attendance
+                    </a>
                 </article>
 
                 <article className="teacher-card">

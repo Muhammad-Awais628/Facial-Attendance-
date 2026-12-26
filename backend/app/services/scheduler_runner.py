@@ -1,13 +1,15 @@
-from datetime import datetime
 from zoneinfo import ZoneInfo
 
 from apscheduler.schedulers.background import BackgroundScheduler
 
 from app.database import SessionLocal
 
-from app.services.timetable_scheduler import (
-    run_scheduler_for_today
+from app.services.timetable_scheduler import run_scheduler_for_today
+
+from app.services.automatic_absence_service import (
+    run_automatic_absence_for_today
 )
+
 
 TIMEZONE = ZoneInfo("Asia/Karachi")
 
@@ -20,10 +22,14 @@ def scheduler_job():
     db = SessionLocal()
 
     try:
+        # Create today's timetable sessions and update their statuses.
         run_scheduler_for_today(db)
 
+        # Mark absent after sessions are completed.
+        run_automatic_absence_for_today(db)
+
     except Exception as error:
-        print("Timetable scheduler error:", error)
+        print("FaceAttend attendance scheduler error:", error)
 
     finally:
         db.close()
@@ -36,7 +42,9 @@ def start_scheduler():
             trigger="interval",
             minutes=1,
             id="faceattend_timetable_scheduler",
-            replace_existing=True
+            replace_existing=True,
+            max_instances=1,
+            coalesce=True
         )
 
         scheduler.start()

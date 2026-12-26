@@ -1,0 +1,224 @@
+.student-attendance-page {
+    min-height: 100vh;
+    padding: 32px;
+    background: #f1f5f9;
+}
+
+.attendance-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 25px;
+    background: white;
+    border-radius: 14px;
+}
+
+.attendance-page-header h1 {
+    margin: 0;
+    color: #312e81;
+}
+
+.attendance-page-header p {
+    color: #64748b;
+}
+
+.attendance-page-header button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.attendance-summary-section,
+.attendance-history-section {
+    margin-bottom: 32px;
+}
+
+.attendance-summary-section h2,
+.attendance-history-section h2 {
+    color: #1e293b;
+    margin-bottom: 20px;
+}
+
+.attendance-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.attendance-summary-card {
+    padding: 24px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.attendance-summary-title {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.attendance-summary-title h3 {
+    margin: 0;
+    color: #312e81;
+}
+
+.attendance-summary-title span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.attendance-percentage {
+    margin: 24px 0 14px;
+    color: #1d4ed8;
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.attendance-progress {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.attendance-progress-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.attendance-summary-card p {
+    color: #475569;
+    margin: 10px 0;
+}
+
+.attendance-warning,
+.attendance-good {
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.attendance-warning {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.attendance-good {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.attendance-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 14px;
+}
+
+.attendance-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.attendance-table th,
+.attendance-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.attendance-table th {
+    background: #eef2ff;
+    color: #312e81;
+    font-weight: 700;
+}
+
+.attendance-table td {
+    color: #334155;
+}
+
+.attendance-course-name {
+    display: block;
+    margin-top: 5px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.attendance-status-present,
+.attendance-status-late,
+.attendance-status-absent,
+.attendance-status-excused {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.attendance-status-present {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.attendance-status-late {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.attendance-status-absent {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.attendance-status-excused {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.attendance-error {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.attendance-loading {
+    padding: 40px;
+    text-align: center;
+    color: #475569;
+}
+
+@media (max-width: 1000px) {
+    .attendance-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .student-attendance-page {
+        padding: 16px;
+    }
+
+    .attendance-page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+    }
+
+    .attendance-summary-grid {
+        grid-template-columns: 1fr;
+    }
+}

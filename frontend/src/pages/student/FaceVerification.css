@@ -152,3 +152,31 @@
     }
 
 }
+.mark-attendance-section,
+.attendance-marked-result {
+    margin-top: 24px;
+    padding: 22px;
+    border-radius: 12px;
+}
+
+.mark-attendance-section {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+}
+
+.mark-attendance-section h2 {
+    color: #1e40af;
+}
+
+.attendance-marked-result {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+}
+
+.attendance-marked-result h2 {
+    color: #166534;
+}
+
+.attendance-marked-result p {
+    color: #166534;
+}

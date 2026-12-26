@@ -5,6 +5,7 @@ import {
 } from "react";
 
 import faceVerificationService from "../../services/faceVerificationService";
+import studentAttendanceService from "../../services/studentAttendanceService";
 
 import type {
     VerificationSession,
@@ -14,6 +15,9 @@ import type {
 
 import "./FaceVerification.css";
 
+import type {
+    MarkAttendanceResponse
+} from "../../types/studentAttendance";
 
 const FaceVerification = () => {
 
@@ -36,6 +40,9 @@ const FaceVerification = () => {
 
     const [result, setResult] =
         useState<FaceVerificationResponse | null>(null);
+
+    const [attendanceResult, setAttendanceResult] =
+    useState<MarkAttendanceResponse | null>(null);
 
 
     useEffect(() => {
@@ -391,6 +398,42 @@ const FaceVerification = () => {
 
     };
 
+    const markAttendanceNow = async () => {
+
+    if (!result || !result.verified) {
+        setError(
+            "Successful face verification is required."
+        );
+        return;
+    }
+
+    setLoading(true);
+    setError("");
+
+    try {
+
+        const response =
+            await studentAttendanceService.markAttendance(
+                result.session_id,
+                result.attempt_id
+            );
+
+        setAttendanceResult(response);
+
+    } catch (error: any) {
+
+        setError(
+            error.response?.data?.detail ||
+            "Could not mark attendance."
+        );
+
+    } finally {
+
+        setLoading(false);
+
+    }
+
+};
 
     return (
 
@@ -586,11 +629,43 @@ const FaceVerification = () => {
                         <p>
                             Attempt ID: {result.attempt_id}
                         </p>
+                        {result.verified && !attendanceResult && (
 
+    <button
+        type="button"
+        onClick={markAttendanceNow}
+        disabled={loading}
+    >
+        {loading
+            ? "Marking Attendance..."
+            : "Mark Attendance"}
+    </button>
+
+)}       
                     </section>
 
                 )}
+{attendanceResult && (
 
+    <section className="verification-result success">
+
+        <h2>Attendance Marked Successfully!</h2>
+
+        <p>
+            Your attendance has been recorded.
+        </p>
+
+        <pre>
+            {JSON.stringify(
+                attendanceResult,
+                null,
+                2
+            )}
+        </pre>
+
+    </section>
+
+)}
 
                 {message && (
                     <p className="verification-success-message">
