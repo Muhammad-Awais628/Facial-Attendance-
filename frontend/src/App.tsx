@@ -18,6 +18,8 @@ import Unauthorized from "./pages/Unauthorized/Unauthorized";
 import ProtectedRoute from "./components/ProtectedRoute/ProtectedRoute";
 import TimetableManagement from "./pages/admin/TimetableManagement";
 import FaceRegistration from "./pages/student/FaceRegistration";
+import FaceVerification from "./pages/student/FaceVerification";
+
 
 function App() {
     return (
@@ -50,6 +52,10 @@ function App() {
                         <Route
                             path="/student/face-registration"
                             element={<FaceRegistration />}
+                        />
+                        <Route
+                            path="/student/face-verification"
+                            element={<FaceVerification />}
                         />
                     </Route>
 

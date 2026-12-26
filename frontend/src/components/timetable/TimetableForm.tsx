@@ -11,7 +11,7 @@ export default function TimetableForm({ onSubmit }: Props) {
     const [courseOfferingId, setCourseOfferingId] = useState("");
     const [dayOfWeek, setDayOfWeek] = useState("1");
     const [startTime, setStartTime] = useState("08:00");
-    const [endTime, setEndTime] = useState("08:00");
+    const [endTime, setEndTime] = useState("09:00");
     const [gracePeriod, setGracePeriod] = useState("15");
     const [roomNumber, setRoomNumber] = useState("");
     const [startDate, setStartDate] = useState("");

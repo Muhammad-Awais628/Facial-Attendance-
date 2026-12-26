@@ -1,0 +1,154 @@
+.face-verification-page {
+    min-height: 100vh;
+    padding: 32px 16px;
+    background: #f3f6fb;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.face-verification-card {
+    width: 100%;
+    max-width: 760px;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.face-verification-card h1 {
+    margin-top: 0;
+    color: #172554;
+    font-size: 30px;
+}
+
+.face-verification-card p {
+    line-height: 1.6;
+    color: #475569;
+}
+
+.face-verification-card label {
+    display: block;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.face-verification-card select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    font-size: 16px;
+}
+
+.face-verification-card button {
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.face-verification-card button:hover {
+    background: #1d4ed8;
+}
+
+.face-verification-card button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.verification-camera-section {
+    margin-top: 24px;
+}
+
+.verification-video {
+    width: 100%;
+    max-height: 480px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    background: #0f172a;
+}
+
+.verification-canvas {
+    display: none;
+}
+
+.verification-challenge {
+    margin-top: 20px;
+    padding: 20px;
+    background: #eff6ff;
+    border-radius: 10px;
+}
+
+.verification-challenge h3 {
+    color: #1e40af;
+}
+
+.verification-stop-button {
+    background: #64748b !important;
+}
+
+.verification-result {
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.verification-result.success {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+}
+
+.verification-result.failure {
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+}
+
+.verification-result.success h2 {
+    color: #166534;
+}
+
+.verification-result.failure h2 {
+    color: #991b1b;
+}
+
+.verification-success-message {
+    color: #166534 !important;
+}
+
+.verification-error-message {
+    padding: 12px;
+    background: #fee2e2;
+    color: #991b1b !important;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+
+    .face-verification-page {
+        padding: 16px 10px;
+    }
+
+    .face-verification-card {
+        padding: 20px 16px;
+    }
+
+    .face-verification-card h1 {
+        font-size: 24px;
+    }
+
+    .verification-video {
+        max-height: 360px;
+    }
+
+}

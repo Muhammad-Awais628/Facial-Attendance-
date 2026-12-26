@@ -1,7 +1,11 @@
+
 from datetime import date
 from typing import Optional
+
 from pydantic import BaseModel, Field, ConfigDict
 
+
+# DEPARTMENT
 
 class DepartmentCreate(BaseModel):
     department_name: str = Field(min_length=2, max_length=100)
@@ -9,8 +13,17 @@ class DepartmentCreate(BaseModel):
 
 
 class DepartmentUpdate(BaseModel):
-    department_name: Optional[str] = Field(default=None, min_length=2, max_length=100)
-    department_code: Optional[str] = Field(default=None, min_length=2, max_length=20)
+    department_name: Optional[str] = Field(
+        default=None,
+        min_length=2,
+        max_length=100
+    )
+
+    department_code: Optional[str] = Field(
+        default=None,
+        min_length=2,
+        max_length=20
+    )
 
 
 class DepartmentResponse(BaseModel):
@@ -21,6 +34,8 @@ class DepartmentResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+# ACADEMIC TERM
+
 class AcademicTermCreate(BaseModel):
     term_name: str = Field(min_length=2, max_length=50)
     start_date: date
@@ -29,7 +44,12 @@ class AcademicTermCreate(BaseModel):
 
 
 class AcademicTermUpdate(BaseModel):
-    term_name: Optional[str] = Field(default=None, min_length=2, max_length=50)
+    term_name: Optional[str] = Field(
+        default=None,
+        min_length=2,
+        max_length=50
+    )
+
     start_date: Optional[date] = None
     end_date: Optional[date] = None
     status: Optional[str] = None
@@ -45,6 +65,8 @@ class AcademicTermResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+# PROGRAM
+
 class ProgramCreate(BaseModel):
     program_name: str = Field(min_length=2, max_length=100)
     program_code: str = Field(min_length=2, max_length=20)
@@ -53,8 +75,18 @@ class ProgramCreate(BaseModel):
 
 
 class ProgramUpdate(BaseModel):
-    program_name: Optional[str] = Field(default=None, min_length=2, max_length=100)
-    program_code: Optional[str] = Field(default=None, min_length=2, max_length=20)
+    program_name: Optional[str] = Field(
+        default=None,
+        min_length=2,
+        max_length=100
+    )
+
+    program_code: Optional[str] = Field(
+        default=None,
+        min_length=2,
+        max_length=20
+    )
+
     department_id: Optional[int] = None
     duration_years: Optional[int] = Field(default=None, gt=0)
 
@@ -69,6 +101,8 @@ class ProgramResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+# CLASS SECTION
+
 class ClassSectionCreate(BaseModel):
     section_name: str = Field(min_length=1, max_length=30)
     program_id: int
@@ -77,7 +111,12 @@ class ClassSectionCreate(BaseModel):
 
 
 class ClassSectionUpdate(BaseModel):
-    section_name: Optional[str] = Field(default=None, min_length=1, max_length=30)
+    section_name: Optional[str] = Field(
+        default=None,
+        min_length=1,
+        max_length=30
+    )
+
     program_id: Optional[int] = None
     semester_number: Optional[int] = Field(default=None, gt=0)
     academic_term_id: Optional[int] = None
@@ -93,6 +132,8 @@ class ClassSectionResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+# COURSE
+
 class CourseCreate(BaseModel):
     course_code: str = Field(min_length=2, max_length=30)
     course_name: str = Field(min_length=2, max_length=100)
@@ -102,8 +143,18 @@ class CourseCreate(BaseModel):
 
 
 class CourseUpdate(BaseModel):
-    course_code: Optional[str] = Field(default=None, min_length=2, max_length=30)
-    course_name: Optional[str] = Field(default=None, min_length=2, max_length=100)
+    course_code: Optional[str] = Field(
+        default=None,
+        min_length=2,
+        max_length=30
+    )
+
+    course_name: Optional[str] = Field(
+        default=None,
+        min_length=2,
+        max_length=100
+    )
+
     credit_hours: Optional[int] = Field(default=None, gt=0)
     department_id: Optional[int] = None
     description: Optional[str] = None
@@ -120,14 +171,26 @@ class CourseResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+# COURSE OFFERING
+
 class CourseOfferingCreate(BaseModel):
     course_id: int
     teacher_id: int
     section_id: int
     academic_term_id: int
-    classroom: Optional[str] = Field(default=None, max_length=50)
+
+    classroom: Optional[str] = Field(
+        default=None,
+        max_length=50
+    )
+
     schedule: Optional[dict] = None
-    attendance_threshold: float = Field(default=75.00, ge=0, le=100)
+
+    attendance_threshold: float = Field(
+        default=75.00,
+        ge=0,
+        le=100
+    )
 
 
 class CourseOfferingUpdate(BaseModel):
@@ -135,9 +198,19 @@ class CourseOfferingUpdate(BaseModel):
     teacher_id: Optional[int] = None
     section_id: Optional[int] = None
     academic_term_id: Optional[int] = None
-    classroom: Optional[str] = Field(default=None, max_length=50)
+
+    classroom: Optional[str] = Field(
+        default=None,
+        max_length=50
+    )
+
     schedule: Optional[dict] = None
-    attendance_threshold: Optional[float] = Field(default=None, ge=0, le=100)
+
+    attendance_threshold: Optional[float] = Field(
+        default=None,
+        ge=0,
+        le=100
+    )
 
 
 class CourseOfferingResponse(BaseModel):
@@ -152,6 +225,8 @@ class CourseOfferingResponse(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
+
+# ENROLLMENT
 
 class EnrollmentCreate(BaseModel):
     student_id: int

@@ -26,7 +26,7 @@ export default function AcademicTabs({
                 <button
                     key={tab.value}
                     type="button"
-                    className={`academic-tabs ${
+                    className={`academic-tab ${
                         activeModule===tab.value?"active":""
                     }`}
                     onClick={()=> onChange(tab.value)}>

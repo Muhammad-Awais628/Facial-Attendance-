@@ -12,6 +12,7 @@ from app import models
 from app.routers import academics
 from contextlib import asynccontextmanager
 from app.routers import face_registration
+from app.routers import face_verification
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     start_scheduler()
@@ -94,3 +95,4 @@ from app.routers import timetable
 app.include_router(timetable.router)
 
 app.include_router(face_registration.router)
+app.include_router(face_verification.router)

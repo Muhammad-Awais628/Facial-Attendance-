@@ -52,6 +52,16 @@ function StudentDashboard() {
                         Live Face Enrollment
                     </Link>
                 </article>
+                <article className="student-card">
+                    <h3>Face Verification</h3>
+                    <p>Verify your identity using your registered face
+                    during an active attendance session.
+                    </p>
+
+                    <Link to="/student/face-verification">
+                        Start Face Verification
+                    </Link>
+                </article>
             </section>
         </main>
     );

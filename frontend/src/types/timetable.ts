@@ -45,8 +45,10 @@ export interface AttendanceSession {
     id: number;
     course_offering_id: number;
     session_date: string;
-    status: "scheduled" | "open" | "closed";
-    timetable_id: number;
+    start_time: string;
+    end_time: string | null;
+    status: "scheduled" | "active" | "completed" | "cancelled";
+    timetable_id: number | null;
     grace_period_minutes: number;
     creation_source: "system" | "teacher";
 }

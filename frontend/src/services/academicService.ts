@@ -1,66 +1,123 @@
+import axios from "axios";
+
+import api from "./api";
+
 import type { AcademicModule } from "../types/academics";
 
-const API_BASE_URL = "http://127.0.0.1:8000/api/admin/academics";
+const API_BASE_URL = "/api/admin/academics";
 
-function getToken(): string {
-  // Use the same token storage key as existing AuthContext.
-  const token = localStorage.getItem("access_token");
 
-  if (!token) {
-    throw new Error("Authentication token not found. Please log in again.");
-  }
+function getErrorMessage(error: unknown): string {
 
-  return token;
-}
+    if (axios.isAxiosError(error)) {
 
-async function request<T>(
-  endpoint: string,
-  method: string = "GET",
-  body?: unknown
-): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    method,
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${getToken()}`,
-    },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
+        const detail = error.response?.data?.detail;
 
-  if (!response.ok) {
-    let message = "Request failed";
+        if (typeof detail === "string") {
+            return detail;
+        }
 
-    try {
-      const errorData = await response.json();
-      message = errorData.detail || message;
-    } catch {
-      message = response.statusText || message;
+        if (Array.isArray(detail)) {
+
+            return detail.map((item) => {
+
+                if (
+                    typeof item === "object" &&
+                    item !== null &&
+                    "msg" in item
+                ) {
+                    return String(item.msg);
+                }
+
+                return String(item);
+
+            }).join(", ");
+        }
+
+        return error.message || "Request failed.";
     }
 
-    throw new Error(message);
-  }
-
-  if (response.status === 204) {
-    return undefined as T;
-  }
-
-  return response.json() as Promise<T>;
+    return error instanceof Error
+        ? error.message
+        : "Unexpected error occurred.";
 }
 
+
+async function request<T>(
+    endpoint: string,
+    method: "GET" | "POST" | "PUT" | "DELETE" = "GET",
+    body?: unknown
+): Promise<T> {
+
+    try {
+
+        const response = await api.request<T>({
+            url: `${API_BASE_URL}${endpoint}`,
+            method,
+            data: body
+        });
+
+        return response.data;
+
+    } catch (error) {
+
+        throw new Error(getErrorMessage(error));
+
+    }
+}
+
+
 export const academicService = {
-  getAll<T>(module: AcademicModule): Promise<T[]> {
-    return request<T[]>(`/${module}`);
-  },
 
-  create<T>(module: AcademicModule, data: unknown): Promise<T> {
-    return request<T>(`/${module}`, "POST", data);
-  },
+    getAll<T>(module: AcademicModule): Promise<T[]> {
 
-  update<T>(module: AcademicModule, id: number, data: unknown): Promise<T> {
-    return request<T>(`/${module}/${id}`, "PUT", data);
-  },
+        return request<T[]>(`/${module}`);
 
-  delete(module: AcademicModule, id: number): Promise<{ success: boolean }> {
-    return request(`/${module}/${id}`, "DELETE");
-  },
+    },
+
+
+    create<T>(
+        module: AcademicModule,
+        data: unknown
+    ): Promise<T> {
+
+        return request<T>(
+            `/${module}`,
+            "POST",
+            data
+        );
+
+    },
+
+
+    update<T>(
+        module: AcademicModule,
+        id: number,
+        data: unknown
+    ): Promise<T> {
+
+        return request<T>(
+            `/${module}/${id}`,
+            "PUT",
+            data
+        );
+
+    },
+
+
+    delete(
+        module: AcademicModule,
+        id: number
+    ): Promise<{
+        success: boolean;
+        message?: string;
+    }> {
+
+        return request(
+            `/${module}/${id}`,
+            "DELETE"
+        );
+
+    }
+
 };

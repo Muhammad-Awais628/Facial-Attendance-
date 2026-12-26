@@ -23,7 +23,7 @@ export default function ScheduleExceptionForm({
     >("cancelled");
 
     const [replacementStart, setReplacementStart] = useState("08:00");
-    const [replacementEnd, setReplacementEnd] = useState("08:00");
+    const [replacementEnd, setReplacementEnd] = useState("09:00");
     const [reason, setReason] = useState("");
     const [error, setError] = useState("");
 
