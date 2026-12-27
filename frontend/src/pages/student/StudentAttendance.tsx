@@ -104,7 +104,7 @@ function StudentAttendance() {
                     Refresh
                 </button>
             </header>
-
+            <p>Totals and percentages include a lecture after it ends.</p>
 
             {error && (
                 <div className="attendance-error">

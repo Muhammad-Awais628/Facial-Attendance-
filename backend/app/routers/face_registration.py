@@ -41,6 +41,7 @@ from app.schemas.face_registration import (
 from app.services.face_registration_service import (
     validate_frame,
     encrypt_embedding,
+    decrypt_embedding,
     get_face_turn_signal
 )
 
@@ -230,16 +231,31 @@ def create_liveness_challenge(
             detail="Biometric consent is required."
         )
 
-    profile = get_face_profile(
-        db,
-        student.id
-    )
+        new_face = np.mean(accepted_embeddings, axis=0)
+        others = db.query(FaceEmbedding).join(
+            FaceProfile, FaceProfile.id == FaceEmbedding.face_profile_id
+        ).filter(
+            FaceProfile.student_id != student.id,
+            FaceEmbedding.is_active.is_(True)
+        ).all()
+        for other in others:
+            known = decrypt_embedding(other.embedding_data)
+            if np.linalg.norm(new_face - known) <= 0.45:
+                raise HTTPException(
+                    status_code=409,
+                    detail="This face matches another account. Contact administration."
+                )
 
-    if (
-        profile
-        and profile.registration_status == "verified"
-    ):
-        raise HTTPException(
+        profile = get_face_profile(
+            db,
+            student.id
+        )
+
+        if (
+            profile
+            and profile.registration_status in ("verified", "disabled")
+        ):
+            raise HTTPException(
             status_code=409,
             detail="Face is already registered."
         )
@@ -494,7 +510,7 @@ async def register_face(
 
         if (
             profile
-            and profile.registration_status == "verified"
+            and profile.registration_status in ("verified", "disabled")
         ):
             raise HTTPException(
                 status_code=409,
@@ -666,6 +682,10 @@ def withdraw_face(
             detail="Face profile not found."
         )
 
+    for sample in db.query(FaceSample).filter(
+        FaceSample.face_profile_id == profile.id
+    ).all():
+        Path(sample.image_path).unlink(missing_ok=True)
     profile.registration_status = "disabled"
     profile.last_updated_at = datetime.utcnow()
 

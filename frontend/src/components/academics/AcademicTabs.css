@@ -1,44 +1,45 @@
-
 .academic-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 24px;
-    border-bottom: 1px solid #e2e8f0;
-    padding-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 16px;
 }
 
 .academic-tab {
-    border: 1px solid #dbe2ea;
-    background: #ffffff;
-    color: #475569;
-    border-radius: 8px;
-    padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
+  border: 1px solid #dbe2ea;
+  background: #ffffff;
+  color: #475569;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 .academic-tab:hover {
-    background: #eff6ff;
-    color: #1d4ed8;
+  background: #eff6ff;
+  color: #1d4ed8;
 }
 
 .academic-tab.active {
-    background: #1d4ed8;
-    color: #ffffff;
-    border-color: #1d4ed8;
+  background: #1d4ed8;
+  color: #ffffff;
+  border-color: #1d4ed8;
 }
 
 @media (max-width: 600px) {
-    .academic-tabs {
-        gap: 8px;
-    }
+  .academic-tabs {
+    gap: 8px;
+  }
 
-    .academic-tab {
-        flex: 1 1 45%;
-        padding: 10px;
-        font-size: 12px;
-    }
+  .academic-tab {
+    flex: 1 1 45%;
+    padding: 10px;
+    font-size: 12px;
+  }
 }

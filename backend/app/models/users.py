@@ -24,18 +24,32 @@ class User(Base):
     id: Mapped[int] = mapped_column(
         BigInteger, Identity(always=True), primary_key=True
     )
+
     full_name: Mapped[str] = mapped_column(String(100), nullable=False)
     email: Mapped[str] = mapped_column(String(150), unique=True, nullable=False)
     password_hash: Mapped[str] = mapped_column(Text, nullable=False)
     role: Mapped[str] = mapped_column(String(20), nullable=False)
+
+    # Account status
+    is_active: Mapped[bool] = mapped_column(
+        Boolean,
+        nullable=False,
+        server_default="true"
+    )
+
     phone: Mapped[str | None] = mapped_column(String(20))
     profile_image: Mapped[str | None] = mapped_column(Text)
-    is_active: Mapped[bool] = mapped_column(
-        Boolean, nullable=False, server_default="true"
+
+    # Token version for logout/token invalidation
+    token_version: Mapped[int] = mapped_column(
+        nullable=False,
+        server_default="0"
     )
+
     created_at: Mapped[datetime | None] = mapped_column(
         DateTime, server_default=func.now()
     )
+
     updated_at: Mapped[datetime | None] = mapped_column(
         DateTime, server_default=func.now()
     )
@@ -50,7 +64,7 @@ class User(Base):
             name="users_email_lowercase"
         ),
     )
-
+    
 
 class Student(Base):
     __tablename__ = "students"

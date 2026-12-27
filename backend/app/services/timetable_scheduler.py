@@ -160,7 +160,8 @@ def update_session_statuses(
     sessions = (
         db.query(AttendanceSession)
         .filter(
-            AttendanceSession.session_date == target_date
+            AttendanceSession.session_date <= target_date,
+            AttendanceSession.status.in_(["scheduled", "active"])
         )
         .all()
     )

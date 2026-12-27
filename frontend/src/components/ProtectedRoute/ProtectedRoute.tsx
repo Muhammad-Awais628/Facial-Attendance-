@@ -3,6 +3,8 @@ import {
     Outlet
 } from "react-router-dom";
 
+import AppShell from "../../layouts/AppShell/AppShell";
+
 import { useAuth } from "../../context/AuthContext";
 
 interface ProtectedRouteProps {
@@ -29,7 +31,11 @@ function ProtectedRoute({
         return <Navigate to="/unauthorized" replace />;
     }
 
-    return <Outlet />;
+    return (
+        <AppShell>
+            <Outlet />
+        </AppShell>
+    );
 }
 
 export default ProtectedRoute;

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { askText, confirmDialog, toast } from "../../components/feedback/feedback";
 
 import UserFilters from "../../components/user-management/UserFilters";
 import UserTable from "../../components/user-management/UserTable";
@@ -95,8 +96,8 @@ function UserManagement() {
             return;
         }
 
-        const fullName = window.prompt(
-            "Enter updated full name:",
+        const fullName = await askText(
+            "Edit full name",
             user.full_name
         );
 
@@ -115,7 +116,7 @@ function UserManagement() {
                 }
             );
 
-            setSuccess(
+            toast(
                 "User name updated successfully."
             );
 
@@ -140,8 +141,9 @@ function UserManagement() {
             ? "deactivate"
             : "activate";
 
-        const confirmed = window.confirm(
-            `Are you sure you want to ${action} ${user.full_name}?`
+        const confirmed = await confirmDialog(
+            `Are you sure you want to ${action} ${user.full_name}?`,
+            "Confirm"
         );
 
         if (!confirmed) {
@@ -154,7 +156,7 @@ function UserManagement() {
                 !user.is_active
             );
 
-            setSuccess(
+            toast(
                 `Account ${action}d successfully.`
             );
 

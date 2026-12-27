@@ -1,37 +1,37 @@
 .user-filters {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 24px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
 }
 
 .user-filters input,
 .user-filters select {
-    min-height: 44px;
-    padding: 10px 14px;
-    border: 1px solid var(--border, #dbe3ef);
-    border-radius: 8px;
-    background: white;
-    color: var(--text-primary, #172033);
-    font-size: 14px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--border, #dbe3ef);
+  border-radius: 8px;
+  background: white;
+  color: var(--text-primary, #172033);
+  font-size: 14px;
 }
 
 .user-filters input {
-    flex: 1;
-    min-width: 220px;
+  flex: 1;
+  min-width: 220px;
 }
 
 .user-filters select {
-    min-width: 160px;
+  min-width: 160px;
 }
 
 @media (max-width: 600px) {
-    .user-filters {
-        flex-direction: column;
-    }
+  .user-filters {
+    flex-direction: column;
+  }
 
-    .user-filters input,
-    .user-filters select {
-        width: 100%;
-    }
+  .user-filters input,
+  .user-filters select {
+    width: 100%;
+  }
 }

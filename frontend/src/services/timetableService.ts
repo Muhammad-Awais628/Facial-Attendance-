@@ -6,7 +6,7 @@ import type {
     AttendanceSession
 } from "../types/timetable";
 
-const API_URL = "http://127.0.0.1:8000/api/admin/timetable";
+const API_URL = `${import.meta.env.VITE_API_BASE_URL}/api/admin/timetable`;
 
 function getHeaders() {
     const token = sessionStorage.getItem("access_token");

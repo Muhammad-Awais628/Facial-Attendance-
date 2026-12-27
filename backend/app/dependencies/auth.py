@@ -50,6 +50,12 @@ def get_current_user(
             detail="Your account is inactive"
         )
 
+    if payload.get("ver", 0) != user.token_version:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Session ended. Please log in again."
+        )
+
     if user.role != token_role:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

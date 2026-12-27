@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-
+import { confirmDialog } from "../../components/feedback/feedback";
 import faceRegistrationService from "../../services/faceRegistrationService";
 
 import type {
@@ -382,53 +382,53 @@ const FaceRegistration = () => {
     };
 
 
-const submitEnrollment = async () => {
-    if (!challenge?.challenge_id) {
-        setError("Please start the face verification challenge first.");
-        return;
-    }
-
-    if (frames.length === 0) {
-        setError("Please capture your face images first.");
-        return;
-    }
-
-    setLoading(true);
-    setError("");
-
-    try {
-        const response = await faceRegistrationService.registerFace(
-            challenge.challenge_id,
-            frames
-        );
-
-        setMessage(response.message);
-
-        stopCamera();
-
-        await loadStatus();
-
-    } catch (error: any) {
-        console.error("Face enrollment error:", error);
-
-        const detail = error.response?.data?.detail;
-
-        if (Array.isArray(detail)) {
-            setError(
-                detail.map((item: any) => item.msg).join(", ")
-            );
-        } else if (typeof detail === "string") {
-            setError(detail);
-        } else {
-            setError(
-                error.message || "Face enrollment failed."
-            );
+    const submitEnrollment = async () => {
+        if (!challenge?.challenge_id) {
+            setError("Please start the face verification challenge first.");
+            return;
         }
 
-    } finally {
-        setLoading(false);
-    }
-};
+        if (frames.length === 0) {
+            setError("Please capture your face images first.");
+            return;
+        }
+
+        setLoading(true);
+        setError("");
+
+        try {
+            const response = await faceRegistrationService.registerFace(
+                challenge.challenge_id,
+                frames
+            );
+
+            setMessage(response.message);
+
+            stopCamera();
+
+            await loadStatus();
+
+        } catch (error: any) {
+            console.error("Face enrollment error:", error);
+
+            const detail = error.response?.data?.detail;
+
+            if (Array.isArray(detail)) {
+                setError(
+                    detail.map((item: any) => item.msg).join(", ")
+                );
+            } else if (typeof detail === "string") {
+                setError(detail);
+            } else {
+                setError(
+                    error.message || "Face enrollment failed."
+                );
+            }
+
+        } finally {
+            setLoading(false);
+        }
+    };
 
 
     const withdrawFace = async () => {
@@ -436,8 +436,9 @@ const submitEnrollment = async () => {
         setError("");
         setMessage("");
 
-        const confirmed = window.confirm(
-            "Are you sure you want to withdraw biometric enrollment?"
+        const confirmed = await confirmDialog(
+            "Are you sure you want to withdraw biometric enrollment?",
+            "Withdraw"
         );
 
         if (!confirmed) {

@@ -1,3 +1,4 @@
+import time
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
@@ -50,6 +51,8 @@ def validate_account_identity(user: User):
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Invalid account role"
         )
+# 5 wrong passwords lock that email for 15 minutes (reset on restart).
+failed_logins: dict[str, list[float]] = {}
 
 @router.post("/login", response_model=LoginResponse)
 def login(
@@ -57,6 +60,13 @@ def login(
     db: Session = Depends(get_db)
 ):
     email = normalize_email(request.email)
+    recent = [t for t in failed_logins.get(email, []) if time.time() - t < 900]
+    failed_logins[email] = recent
+    if len(recent) >= 5:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many attempts. Try again in 15 minutes."
+        )
     user = db.query(User).filter(
         User.email == email
     ).first()
@@ -79,14 +89,24 @@ def login(
         request.password,
         user.password_hash
     ):
+        failed_logins[email].append(time.time())
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password"
         )
     
+    if request.role != user.role:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This account cannot sign in here. Select the correct tab."
+        )
+
+    failed_logins.pop(email, None)
+
     access_token = create_access_token(
         user_id=user.id,
-        user_role=user.role
+        user_role=user.role,
+        version=user.token_version
     )
 
     return {
@@ -118,8 +138,11 @@ def get_my_profile(
 
 @router.post("/logout")
 def logout(
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
 ):
+    current_user.token_version += 1
+    db.commit()
     return {
         "success": True,
         "message": "Logout successful. Remove the token from the client."

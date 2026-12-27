@@ -1,3 +1,5 @@
+import { confirmDialog, toast } from "../../components/feedback/feedback";
+
 
 import {
     useCallback,
@@ -180,8 +182,9 @@ export default function AcademicManagement() {
 
     async function handleDelete(id: number) {
 
-        const confirmed = window.confirm(
-            "Are you sure you want to delete this academic record?"
+        const confirmed = await confirmDialog(
+            "Are you sure you want to delete this academic record?",
+            "Delete"
         );
 
         if (!confirmed) {
@@ -201,7 +204,8 @@ export default function AcademicManagement() {
                 id
             );
 
-            setSuccess("Record deleted successfully.");
+            toast("Record deleted successfully.");
+
 
             await loadRecords();
 

@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { confirmDialog, toast } from "../../components/feedback/feedback";
+
 
 import type {
     Timetable,
@@ -65,8 +67,9 @@ export default function TimetableManagement() {
     }
 
     async function handleDeleteTimetable(id: number) {
-        const confirmed = window.confirm(
-            "Deactivate this timetable?"
+        const confirmed = await confirmDialog(
+            "Deactivate this timetable?",
+            "Deactivate"
         );
 
         if (!confirmed) {
@@ -76,7 +79,7 @@ export default function TimetableManagement() {
         try {
             await deleteTimetable(id);
 
-            setMessage("Timetable deactivated.");
+            toast("Timetable deactivated.");
 
             await loadData();
 
@@ -100,8 +103,9 @@ export default function TimetableManagement() {
     }
 
     async function handleDeleteException(id: number) {
-        const confirmed = window.confirm(
-            "Delete this schedule exception?"
+        const confirmed = await confirmDialog(
+            "Delete this schedule exception?",
+            "Delete"
         );
 
         if (!confirmed) {
@@ -111,7 +115,7 @@ export default function TimetableManagement() {
         try {
             await deleteScheduleException(id);
 
-            setMessage("Exception deleted.");
+            toast("Exception deleted.");
 
             await loadData();
 

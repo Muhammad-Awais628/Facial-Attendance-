@@ -18,21 +18,23 @@ const tabs: { label: string; value: AcademicModule }[] = [
 ];
 
 export default function AcademicTabs({
-    activeModule,onChange
-}:AcademicTabsProps) {
-    return(
-        <div className="academic-tabs">
-            {tabs.map((tab)=>(
-                <button
-                    key={tab.value}
-                    type="button"
-                    className={`academic-tab ${
-                        activeModule===tab.value?"active":""
-                    }`}
-                    onClick={()=> onChange(tab.value)}>
-                        {tab.label}
-                </button>
-            ))}
-        </div>
-    )
+  activeModule,
+  onChange,
+}: AcademicTabsProps) {
+  return (
+    <div className="academic-tabs">
+      {tabs.map((tab) => (
+        <button
+          key={tab.value}
+          type="button"
+          className={`academic-tab ${
+            activeModule === tab.value ? "active" : ""
+          }`}
+          onClick={() => onChange(tab.value)}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+  );
 }

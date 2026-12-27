@@ -3,7 +3,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     APP_NAME: str = "FaceAttend API"
     APP_VERSION: str = "1.0.0"
-    DEBUG: bool = True
+    DEBUG: bool = False
+    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
     API_PREFIX: str = "/api"
     DATABASE_URL: str
     JWT_SECRET_KEY: str

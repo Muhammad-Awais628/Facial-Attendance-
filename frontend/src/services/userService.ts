@@ -7,7 +7,7 @@ import type {
 } from "../types/user";
 
 const API_URL =
-    "http://127.0.0.1:8000/api/admin/users";
+    `${import.meta.env.VITE_API_BASE_URL}/api/admin/users`;
 
 
 function getToken(): string {

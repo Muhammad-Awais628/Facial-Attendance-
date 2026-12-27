@@ -1,6 +1,8 @@
 from pydantic import BaseModel, EmailStr, Field
+from typing import Literal
 
 class LoginRequest(BaseModel):
+    role: Literal["student", "teacher", "admin"]
     email: EmailStr = Field(
         min_length=5,
         max_length=255

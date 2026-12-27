@@ -6,6 +6,7 @@ from app.dependencies.auth import require_role
 
 from app.models.users import User
 from app.models.users import Student, Teacher
+from app.models.academics import Program, ClassSection
 
 from app.schemas.user_management import (
     StudentCreate,
@@ -117,6 +118,14 @@ def create_student(
             status_code=400,
             detail="Admin email cannot be used for a student."
         )
+
+    program = db.get(Program, data.program_id)
+    if not program or program.department_id != data.department_id:
+        raise HTTPException(400, "This program is not in the selected department.")
+    if data.section_id is not None:
+        section = db.get(ClassSection, data.section_id)
+        if not section or section.program_id != data.program_id:
+            raise HTTPException(400, "This section is not in the selected program.")
 
     ensure_unique_email(db, email)
 

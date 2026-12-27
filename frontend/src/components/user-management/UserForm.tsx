@@ -6,6 +6,8 @@ import type {
 } from "../../types/user";
 
 import "./UserForm.css";
+import LookupSelect from "../LookupSelect";
+
 
 interface Props {
     onCreateStudent: (
@@ -130,8 +132,8 @@ function UserForm({
                     onChange={(event) =>
                         setRole(
                             event.target.value as
-                                | "student"
-                                | "teacher"
+                            | "student"
+                            | "teacher"
                         )
                     }
                 >
@@ -161,6 +163,10 @@ function UserForm({
                     required
                     type="email"
                     value={email}
+                    pattern={role === "student"
+                        ? "[Ll]1[FfSs][0-9]{2}[A-Za-z]{4}[0-9]+@ucp\\.edu\\.pk"
+                        : "[A-Za-z]+(\\.[A-Za-z]+)?@ucp\\.edu\\.pk"}
+                    title="Use the university email shown in the example"
                     onChange={(event) =>
                         setEmail(event.target.value)
                     }
@@ -188,17 +194,17 @@ function UserForm({
                     placeholder="Minimum 8 characters"
                 />
 
-                <label>Department ID</label>
+                <label>Department</label>
 
-                <input
+                <LookupSelect
+                    kind="departments"
                     required
-                    type="number"
-                    min="1"
                     value={departmentId}
-                    onChange={(event) =>
-                        setDepartmentId(event.target.value)
-                    }
-                    placeholder="Department ID"
+                    onChange={(value) => {
+                        setDepartmentId(value);
+                        setProgramId("");
+                        setSectionId("");
+                    }}
                 />
 
                 {role === "student" && (
@@ -208,6 +214,8 @@ function UserForm({
                         <input
                             required
                             value={registrationNumber}
+                            pattern="[Ll]1[FfSs][0-9]{2}[A-Za-z]{4}[0-9]+"
+                            title="Example: L1F24BSSE0385"
                             onChange={(event) =>
                                 setRegistrationNumber(
                                     event.target.value
@@ -216,29 +224,26 @@ function UserForm({
                             placeholder="L1F24BSSE0385"
                         />
 
-                        <label>Program ID</label>
+                        <label>Program</label>
 
-                        <input
+                        <LookupSelect
+                            kind="programs"
                             required
-                            type="number"
-                            min="1"
                             value={programId}
-                            onChange={(event) =>
-                                setProgramId(event.target.value)
-                            }
-                            placeholder="Program ID"
+                            filter={(p) => String(p.department_id) === departmentId}
+                            onChange={(value) => {
+                                setProgramId(value);
+                                setSectionId("");
+                            }}
                         />
 
-                        <label>Section ID</label>
+                        <label>Section (optional)</label>
 
-                        <input
-                            type="number"
-                            min="1"
+                        <LookupSelect
+                            kind="sections"
                             value={sectionId}
-                            onChange={(event) =>
-                                setSectionId(event.target.value)
-                            }
-                            placeholder="Optional section ID"
+                            filter={(s) => String(s.program_id) === programId}
+                            onChange={setSectionId}
                         />
                     </>
                 )}

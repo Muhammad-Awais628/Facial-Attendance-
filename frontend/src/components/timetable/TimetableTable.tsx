@@ -13,13 +13,10 @@ const days: Record<number, string> = {
     4: "Thursday",
     5: "Friday",
     6: "Saturday",
-    7: "Sunday"
+    7: "Sunday",
 };
 
-export default function TimetableTable({
-    timetables,
-    onDelete
-}: Props) {
+export default function TimetableTable({ timetables, onDelete }: Props) {
     return (
         <div className="timetable-table-wrapper">
             <h2>Weekly Timetable</h2>
@@ -54,9 +51,7 @@ export default function TimetableTable({
                                 <td>60 minutes</td>
                                 <td>{item.grace_period_minutes} min</td>
                                 <td>{item.room_number || "-"}</td>
-                                <td>
-                                    {item.is_active ? "Active" : "Inactive"}
-                                </td>
+                                <td>{item.is_active ? "Active" : "Inactive"}</td>
                                 <td>
                                     <button
                                         className="timetable-delete"

@@ -3,6 +3,7 @@ from zoneinfo import ZoneInfo
 
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
+from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
 
 from app.models.users import User, Student
@@ -114,7 +115,9 @@ def get_valid_verification_attempt(
         FaceVerificationAttempt.attendance_session_id == session_id,
         FaceVerificationAttempt.is_match.is_(True),
         FaceVerificationAttempt.liveness_passed.is_(True),
-        FaceVerificationAttempt.result == "matched"
+        FaceVerificationAttempt.result == "matched",
+        FaceVerificationAttempt.attempted_at
+        >= func.localtimestamp() - timedelta(minutes=2)
     ).first()
 
     if not attempt:

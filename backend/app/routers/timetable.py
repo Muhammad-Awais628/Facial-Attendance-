@@ -40,9 +40,7 @@ router = APIRouter(
 TIMEZONE = ZoneInfo("Asia/Karachi")
 
 
-# ---------------------------------------------------------
 # COMMON VALIDATION FUNCTIONS
-# ---------------------------------------------------------
 
 def pakistan_today() -> date:
     return datetime.now(TIMEZONE).date()
@@ -336,9 +334,7 @@ def get_exception_conflict(
     return None
 
 
-# ---------------------------------------------------------
 # GET ALL TIMETABLES
-# ---------------------------------------------------------
 
 @router.get("/", response_model=list[TimetableResponse])
 def get_timetables(
@@ -355,9 +351,7 @@ def get_timetables(
     )
 
 
-# ---------------------------------------------------------
 # CREATE TIMETABLE
-# ---------------------------------------------------------
 
 @router.post("/", response_model=TimetableResponse)
 def create_timetable(
@@ -432,9 +426,7 @@ def create_timetable(
     return timetable
 
 
-# ---------------------------------------------------------
 # UPDATE TIMETABLE
-# ---------------------------------------------------------
 
 @router.put("/{timetable_id}", response_model=TimetableResponse)
 def update_timetable(
@@ -545,9 +537,7 @@ def update_timetable(
     return timetable
 
 
-# ---------------------------------------------------------
 # DEACTIVATE TIMETABLE
-# ---------------------------------------------------------
 
 @router.delete("/{timetable_id}")
 def delete_timetable(
@@ -568,6 +558,10 @@ def delete_timetable(
         )
 
     timetable.is_active = False
+    db.query(AttendanceSession).filter(
+        AttendanceSession.timetable_id == timetable.id,
+        AttendanceSession.status == "scheduled"
+    ).update({"status": "cancelled"}, synchronize_session=False)
 
     db.commit()
 
@@ -577,9 +571,7 @@ def delete_timetable(
     }
 
 
-# ---------------------------------------------------------
 # CREATE SCHEDULE EXCEPTION
-# ---------------------------------------------------------
 
 @router.post(
     "/exceptions",
@@ -731,9 +723,7 @@ def create_schedule_exception(
     return exception
 
 
-# ---------------------------------------------------------
 # GET SCHEDULE EXCEPTIONS
-# ---------------------------------------------------------
 
 @router.get(
     "/exceptions",
@@ -750,9 +740,7 @@ def get_schedule_exceptions(
     )
 
 
-# ---------------------------------------------------------
 # DELETE SCHEDULE EXCEPTION
-# ---------------------------------------------------------
 
 @router.delete("/exceptions/{exception_id}")
 def delete_schedule_exception(
@@ -818,9 +806,7 @@ def delete_schedule_exception(
     }
 
 
-# ---------------------------------------------------------
 # MANUALLY GENERATE SESSIONS FOR A DATE
-# ---------------------------------------------------------
 
 @router.post("/generate/{target_date}")
 def generate_sessions(
@@ -828,6 +814,11 @@ def generate_sessions(
     db: Session = Depends(get_db),
     admin=Depends(require_role("admin"))
 ):
+    if target_date < pakistan_today():
+        raise HTTPException(
+            status_code=400,
+            detail="Lectures cannot be generated for a past date."
+        )
     count = create_sessions_for_date(db, target_date)
 
     update_session_statuses(db, target_date)
@@ -839,9 +830,7 @@ def generate_sessions(
     }
 
 
-# ---------------------------------------------------------
 # GET ATTENDANCE SESSIONS
-# ---------------------------------------------------------
 
 @router.get(
     "/sessions",

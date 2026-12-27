@@ -443,7 +443,7 @@ async def verify_face(
             face_profile_id=profile.id,
             attendance_session_id=session.id,
             device_id=session.device_id,
-            similarity_score=distance,
+            similarity_score=min(distance, 1.0),
             is_match=verified,
             liveness_passed=True,
             result=result

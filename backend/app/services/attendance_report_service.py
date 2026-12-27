@@ -64,6 +64,7 @@ def calculate_student_report(
         .filter(
             AttendanceSession.course_offering_id == offering.id,
             AttendanceSession.status == "completed",
+            AttendanceSession.session_date >= enrollment.enrollment_date,
         )
         .all()
     )

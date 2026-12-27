@@ -17,7 +17,9 @@ from app.models.academics import (
     Enrollment,
 )
 
+from app.models.attendance import AttendanceSession, ClassTimetable
 from app.models.users import Student, Teacher
+from app.models.users import User
 
 from app.schemas.academics import (
     DepartmentCreate,
@@ -77,6 +79,25 @@ def validate_reference(
             detail=f"Invalid {label} ID: {record_id}"
         )
 
+FRIENDLY_ERRORS = {
+    "uq_offering_course_section_term": "This course is already assigned to this section for this term.",
+    "uq_student_course_term": "This student already takes this course in this term.",
+    "uq_section_name": "This section already exists for this program and term.",
+    "uq_department_name": "A department with this name already exists.",
+    "uq_department_code": "A department with this code already exists.",
+    "uq_program_code": "A program with this code already exists.",
+    "uq_program_name": "A program with this name already exists.",
+    "uq_course_code": "A course with this code already exists.",
+    "uq_term_name": "A term with this name already exists.",
+}
+
+
+def friendly_error(error: IntegrityError) -> str:
+    name = getattr(getattr(error.orig, "diag", None), "constraint_name", None)
+    return FRIENDLY_ERRORS.get(
+        name, "This record is a duplicate or breaks a database rule."
+    )
+
 
 def save_record(db: Session, record):
     try:
@@ -85,16 +106,9 @@ def save_record(db: Session, record):
         db.refresh(record)
         return record
 
-    except IntegrityError:
+    except IntegrityError as error:
         db.rollback()
-
-        raise HTTPException(
-            status_code=409,
-            detail=(
-                "Duplicate record or invalid relationship. "
-                "Check unique fields and foreign keys."
-            )
-        )
+        raise HTTPException(status_code=409, detail=friendly_error(error))
 
 
 def update_record(db: Session, record, data: dict):
@@ -106,16 +120,9 @@ def update_record(db: Session, record, data: dict):
         db.refresh(record)
         return record
 
-    except IntegrityError:
+    except IntegrityError as error:
         db.rollback()
-
-        raise HTTPException(
-            status_code=409,
-            detail=(
-                "Update conflicts with an existing record "
-                "or database constraint."
-            )
-        )
+        raise HTTPException(status_code=409, detail=friendly_error(error))
 
 
 def delete_record(db: Session, record):
@@ -139,6 +146,37 @@ def delete_record(db: Session, record):
         "message": "Record deleted successfully"
     }
 
+
+@router.get("/lookups")
+def lookups(db: Session = Depends(get_db)):
+    def rows(model):
+        return db.scalars(select(model).order_by(model.id)).all()
+
+    courses = {c.id: c for c in rows(Course)}
+    sections = {s.id: s for s in rows(ClassSection)}
+    terms = {t.id: t for t in rows(AcademicTerm)}
+    names = dict(db.execute(select(User.id, User.full_name)).all())
+
+    return {
+        "departments": [{"id": d.id, "label": f"{d.department_code} - {d.department_name}"}
+                        for d in rows(Department)],
+        "programs": [{"id": p.id, "label": f"{p.program_code} - {p.program_name}",
+                      "department_id": p.department_id} for p in rows(Program)],
+        "terms": [{"id": t.id, "label": t.term_name} for t in terms.values()],
+        "sections": [{"id": s.id, "label": s.section_name, "program_id": s.program_id}
+                     for s in sections.values()],
+        "courses": [{"id": c.id, "label": f"{c.course_code} - {c.course_name}"}
+                    for c in courses.values()],
+        "teachers": [{"id": t.id, "label": f"{names[t.user_id]} ({t.employee_id})"}
+                     for t in rows(Teacher)],
+        "students": [{"id": s.id, "label": f"{s.registration_number} - {names[s.user_id]}"}
+                     for s in rows(Student)],
+        "offerings": [{"id": o.id, "label": " | ".join([
+                          courses[o.course_id].course_code,
+                          sections[o.section_id].section_name,
+                          terms[o.academic_term_id].term_name])}
+                      for o in rows(CourseOffering)],
+    }
 
 # DEPARTMENTS
 
@@ -564,6 +602,7 @@ def create_offering(
     return save_record(db, record)
 
 
+
 @router.put(
     "/offerings/{record_id}",
     response_model=CourseOfferingResponse
@@ -577,6 +616,7 @@ def edit_offering(
 
     values = data.model_dump(exclude_unset=True)
 
+    # Validate foreign key references
     reference_fields = {
         "course_id": (Course, "course"),
         "teacher_id": (Teacher, "teacher"),
@@ -591,6 +631,59 @@ def edit_offering(
                 model,
                 values[field],
                 label
+            )
+
+    # Check whether teacher or section is changing
+    timetable_changed = any(
+        values.get(key) is not None
+        and values[key] != getattr(record, key)
+        for key in ("teacher_id", "section_id")
+    )
+
+    # Prevent changes when an active timetable exists
+    if timetable_changed:
+        active_timetable = db.scalar(
+            select(ClassTimetable.id).where(
+                ClassTimetable.course_offering_id == record.id,
+                ClassTimetable.is_active.is_(True)
+            ).limit(1)
+        )
+
+        if active_timetable:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Deactivate this offering's timetable first, "
+                    "then change it."
+                )
+            )
+
+    # Check whether course, section or term is changing
+    academic_details_changed = any(
+        values.get(key) is not None
+        and values[key] != getattr(record, key)
+        for key in (
+            "course_id",
+            "section_id",
+            "academic_term_id"
+        )
+    )
+
+    # Prevent changes when attendance sessions already exist
+    if academic_details_changed:
+        existing_attendance = db.scalar(
+            select(AttendanceSession.id).where(
+                AttendanceSession.course_offering_id == record.id
+            ).limit(1)
+        )
+
+        if existing_attendance:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "This offering has lectures. "
+                    "Create a new offering instead."
+                )
             )
 
     return update_record(db, record, values)

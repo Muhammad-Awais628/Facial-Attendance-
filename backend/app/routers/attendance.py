@@ -320,6 +320,8 @@ def review_manual_attendance(
     log.reviewed_at = now
 
     record.manual_review_status = data.decision
+    if data.decision == "disputed":
+        record.status = "absent"
 
     db.add(
         AuditLog(

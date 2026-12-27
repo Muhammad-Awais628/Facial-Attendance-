@@ -21,7 +21,8 @@ interface AuthContextType {
     loading: boolean;
     login: (
         email: string,
-        password: string
+        password: string,
+        role: string
     ) => Promise<AuthUser>;
     logout: () => void;
 }
@@ -64,13 +65,15 @@ export function AuthProvider({
 
     async function login(
         email: string,
-        password: string
+        password: string,
+        role: string
     ): Promise<AuthUser> {
         const response = await api.post(
             "/api/auth/login",
             {
                 email,
-                password
+                password,
+                role
             }
         );
         const token = response.data.access_token;

@@ -118,6 +118,12 @@ def mark_manual_attendance(
         session_id
     )
 
+    if session.status == "scheduled":
+        raise HTTPException(
+            status_code=400,
+            detail="This lecture has not started yet."
+        )
+
     student = get_enrolled_student(
         db,
         session,
@@ -154,23 +160,24 @@ def mark_manual_attendance(
         AttendanceRecord.student_id == student.id
     ).first()
 
-    if existing:
+    # Only the automatic "system" absence may be corrected.
+    if existing and existing.attendance_method != "system":
         raise HTTPException(
             status_code=409,
             detail="Attendance already exists. Duplicate marking is not allowed."
         )
 
-    record = AttendanceRecord(
+    record = existing or AttendanceRecord(
         attendance_session_id=session.id,
-        student_id=student.id,
-        verification_attempt_id=None,
-        status=status,
-        attendance_method="manual",
-        marked_at=pakistan_now(),
-        marked_by=current_user.id,
-        remarks=explanation.strip(),
-        manual_review_status="pending"
+        student_id=student.id
     )
+    record.verification_attempt_id = None
+    record.status = status
+    record.attendance_method = "manual"
+    record.marked_at = pakistan_now()
+    record.marked_by = current_user.id
+    record.remarks = explanation.strip()
+    record.manual_review_status = "pending"
 
     try:
         db.add(record)

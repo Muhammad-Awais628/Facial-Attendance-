@@ -29,7 +29,8 @@ def mark_absent_for_completed_sessions(
 
         enrollments = db.query(Enrollment).filter(
             Enrollment.course_offering_id == session.course_offering_id,
-            Enrollment.status == "active"
+            Enrollment.status == "active",
+            Enrollment.enrollment_date <= session.session_date
         ).all()
 
         for enrollment in enrollments:

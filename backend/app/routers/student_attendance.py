@@ -232,7 +232,8 @@ def get_student_attendance_summary(
             func.count(AttendanceSession.id)
         ).filter(
             AttendanceSession.course_offering_id == offering.id,
-            AttendanceSession.status == "completed"
+            AttendanceSession.status == "completed",
+            AttendanceSession.session_date >= enrollment.enrollment_date
         ).scalar() or 0
 
         records = db.query(
@@ -245,7 +246,8 @@ def get_student_attendance_summary(
         ).filter(
             AttendanceRecord.student_id == student.id,
             AttendanceSession.course_offering_id == offering.id,
-            AttendanceSession.status == "completed"
+            AttendanceSession.status == "completed",
+            AttendanceSession.session_date >= enrollment.enrollment_date
         ).group_by(
             AttendanceRecord.status
         ).all()
